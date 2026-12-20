@@ -23,9 +23,9 @@ jobs:
           - "8.2"
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262" # v4.4.0
       - name: "Install PHP"
-        uses: "shivammathur/setup-php@v2"
+        uses: "shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a" # 2.41.0
         with:
           php-version: "${{ matrix.php-version }}"
           coverage: "none"
@@ -34,26 +34,26 @@ jobs:
       - name: "Validate composer.json and composer.lock"
         run: "composer validate --strict --no-interaction --ansi"
       - name: "Install dependencies with Composer"
-        uses: "ramsey/composer-install@v3"
+        uses: "ramsey/composer-install@a8d0d959dab41457692a5e2041bd9b757a119e3f" # 3.2.1
       - name: "Run tests"
         run: "make test"
 
   check-coding-standards:
     name: "Check coding standards"
-    uses: "broadway/github-actions/.github/workflows/check-coding-standards.yml@main"
+    uses: "broadway/github-actions/.github/workflows/check-coding-standards.yml@24d738ebb1ea7b5aa1a900fd1fe7a575b9977e24" # main
 
   static-analysis:
     name: "Static analysis"
     runs-on: "ubuntu-20.04"
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@11d5960a326750d5838078e36cf38b85af677262" # v4.4.0
       - name: "Install PHP"
-        uses: "shivammathur/setup-php@v2"
+        uses: "shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a" # 2.41.0
         with:
           php-version: "8.1"
           coverage: "none"
       - name: "Install dependencies with Composer"
-        uses: "ramsey/composer-install@v3"
+        uses: "ramsey/composer-install@a8d0d959dab41457692a5e2041bd9b757a119e3f" # 3.2.1
       - name: "Run PHPStan"
         run: "make phpstan"
